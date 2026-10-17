@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>3.1</title>
+
+    <style>
+        table {border-collapse: collapse;}
+
+        td, th { border: 1px solid #999; padding: 4px 8px; text-align: center; }
+
+        thead th {
+            background: #4a90d9;
+            color: #fff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app"></div>
+
+    <script>
+        const now = new Date();
+        const firstDayOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+        const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+        const maxDays = lastDay.getDate();
+
+        const startDayOfWeek = firstDayOfMonth.getDay() === 0 ? 7 : firstDayOfMonth.getDay();
+
+        const table = document.createElement('table');
+        const thead = table.createTHead();
+        const tbody = table.createTBody();
+
+        const days = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
+        const headRow = thead.insertRow();
+        days.forEach(d => {const th = document.createElement('th');
+            th.textContent = d;
+            headRow.appendChild(th);});
+
+        let row = tbody.insertRow();
+
+        for (let i = 1; i < startDayOfWeek; i++) {
+            row.insertCell().textContent = '';
+        }
+
+        for (let day = 1; day <= maxDays; day++) {
+            row.insertCell().textContent = day;
+
+            const cellIndex = (startDayOfWeek - 1 + day) % 7;
+            if (cellIndex === 0 && day !== maxDays) {
+                row = tbody.insertRow();
+            }
+        }
+
+        const lastDayIndex = (startDayOfWeek - 1 + maxDays) % 7;
+        const remaining = lastDayIndex === 0 ? 0 : 7 - lastDayIndex;
+        for (let i = 0; i < remaining; i++) {
+            row.insertCell().textContent = '';
+        }
+
+        document.body.appendChild(table);
+    </script>
+
+</body>
+</html>
