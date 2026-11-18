@@ -1,0 +1,159 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Конструктор визиток</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="workspace">
+    <div class="workspace__form">
+        <form class="form">
+            <div class="form__header">Конструктор визиток</div>
+
+            <div class="form__field">
+                <label class="form__label" for="input_org">Наименование организации</label>
+                <input type="text" class="form__control" id="input_org" name="organization" value="ООО &quot;Ориентир&quot;">
+            </div>
+
+            <div class="form__field">
+                <label class="form__label" for="input_name">Фамилия, имя, отчество</label>
+
+                <div class="form__row-group">
+                    <input type="text" class="form__control" id="input_name" name="fio"
+                        value="Фёдоров Иван Семенович">
+
+                    <div class="form__toolbar" data-control="fio" data-type="align">
+                        <button type="button" class="form__btn-tool" data-align="left"
+                                aria-label="Выравнивание по левому краю"></button>
+                        <button type="button" class="form__btn-tool is-active" data-align="center"
+                                aria-label="Выравнивание по центру"></button>
+                        <button type="button" class="form__btn-tool" data-align="right"
+                                aria-label="Выравнивание по правому краю"></button>
+                    </div>
+
+                    <div class="form__toolbar" data-control="fio" data-type="size">
+                        <button type="button" class="form__btn-tool" data-size="24">24px</button>
+                        <button type="button" class="form__btn-tool is-active" data-size="26">26px</button>
+                        <button type="button" class="form__btn-tool" data-size="28">28px</button>
+                    </div>
+                </div>
+
+                <div class="form__color-picker" data-control="fio" data-type="color">
+                    <button type="button" class="form__color-dot is-active"
+                            style="background:#000" data-color="#000" aria-label="чёрный"></button>
+                    <button type="button" class="form__color-dot"
+                            style="background:#3F88E8" data-color="#3F88E8" aria-label="синий"></button>
+                    <button type="button" class="form__color-dot"
+                            style="background:#E83F3F" data-color="#E83F3F" aria-label="красный"></button>
+                    <button type="button" class="form__color-dot"
+                            style="background:#2E9E44" data-color="#2E9E44" aria-label="зелёный"></button>
+                    <button type="button" class="form__color-dot"
+                            style="background:#E8A53F" data-color="#E8A53F" aria-label="оранжевый"></button>
+                    <button type="button" class="form__color-dot"
+                            style="background:#9B2EE8" data-color="#9B2EE8" aria-label="фиолетовый"></button>
+                </div>
+            </div>
+
+            <div class="form__field">
+                <label class="form__label" for="input_position">Должность</label>
+
+                <div class="form__row-group">
+                    <input type="text" class="form__control" id="input_position" name="position"
+                        value="Менеджер по развитию">
+
+                    <div class="form__toolbar" data-control="position" data-type="align">
+                        <button type="button" class="form__btn-tool" data-align="left"
+                                aria-label="Выравнивание по левому краю"></button>
+                        <button type="button" class="form__btn-tool is-active" data-align="center"
+                                aria-label="Выравнивание по центру"></button>
+                        <button type="button" class="form__btn-tool" data-align="right"
+                                aria-label="Выравнивание по правому краю"></button>
+                    </div>
+
+                    <div class="form__toolbar" data-control="position" data-type="size">
+                        <button type="button" class="constructor__btn-tool" data-size="14">14px</button>
+                        <button type="button" class="constructor__btn-tool is-active" data-size="16">16px</button>
+                        <button type="button" class="constructor__btn-tool" data-size="18">18px</button>
+                    </div>
+                </div>
+
+                <div class="form__color-picker" data-control="position" data-type="color">
+                    <button type="button" class="constructor__color-dot is-active"
+                            style="background:#000" data-color="#000" aria-label="чёрный"></button>
+                    <button type="button" class="constructor__color-dot"
+                            style="background:#333" data-color="#333" aria-label="тёмно-серый"></button>
+                    <button type="button" class="constructor__color-dot"
+                            style="background:#555" data-color="#555" aria-label="серый"></button>
+                    <button type="button" class="constructor__color-dot"
+                            style="background:#888" data-color="#888" aria-label="светло-серый"></button>
+                    <button type="button" class="constructor__color-dot"
+                            style="background:#aaa" data-color="#aaa" aria-label="очень светлый"></button>
+                    <button type="button" class="constructor__color-dot"
+                            style="background:#ccc" data-color="#ccc" aria-label="почти белый"></button>
+                </div>
+            </div>
+
+            <div class="form__field">
+                <label class="form__label" for="input_phone">Телефон</label>
+
+                <div class="form__row-group">
+                    <input type="text" class="form__control" id="input_phone" name="phone" value="8 (999) 123-45-67">
+                </div>
+                <div class="form__add-phone">
+                    <input class="form__button-add" type="button" id="add_phone">
+                    <label class="form__label-button" for="add_phone">Добавить номер телефона</label>
+                </div>
+            </div>
+
+            <div class="form__field">
+                <label class="form__label" for="input_email">E-mail</label>
+                <div class="form__row-group">
+                    <input type="text" class="form__control" id="input_email" name="email" value="fedorov.is@orientir.org">
+
+                    <div class="form__toolbar">
+                        <input class="form__checkbox-show" type="checkbox" id="show_email" name="show_email" checked>
+                        <label class="form__show" for="show_email">Отображать</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form__field">
+                <label class="form__label" for="input_address">Адрес</label>
+                <div class="form__row-group">
+                    <input type="text" class="form__control" id="input_address" name="address" value="Иркутск, Байкальская, 421, оф. 12">
+
+                    <div class="form__toolbar">
+                        <input class="form__checkbox-show" type="checkbox" id="show_address" name="show_address" checked>
+                        <label class="form__show" for="show_address">Отображать</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form__footer">
+                <input type="submit" class="form__submit" value="Применить">
+            </div>
+        </form>
+    </div>
+
+    <div class="workspace__result">
+        <div class="b-card">
+            <div class="b-card__organization"></div>
+            <div class="b-card__fio"></div>
+            <div class="b-card__position"></div>
+
+            <div class="b-card__connection">
+                <div class="b-card__phone"></div>
+                <div class="b-card__email"></div>
+                <div class="b-card__address"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+
+</html>
