@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>List of tasks</title>
+</head>
+<body>
+    <div class="workspace">
+        <div class="workspace__col workspace__col_left task-list">
+            <div class="task-list__header">
+                <h2 class="task-list__title">Список задач</h2>
+                <button type="button" class="button button_ghost" title="Создать задачу">Добавить</button>
+            </div>
+
+            <div class="task-list__items">
+                <div class="task-item">
+                    <label class="task-item__info">
+                        <input type="checkbox" name="isDone" class="task-item__checkbox">
+                        <span class="task-item__icon"></span>
+                        <span class="task-item__text">Задача 1</span>
+                    </label>
+
+                    <div class="task-item__controls">
+                        <button type="button" class="task-item__btn task-item__btn_edit" aria-label="Редактировать"></button>
+                        <button type="button" class="task-item__btn task-item__btn_remove" aria-label="Удалить"></button>
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <label class="task-item__info">
+                        <input type="checkbox" name="isDone" class="task-item__checkbox">
+                        <span class="task-item__icon"></span>
+                        <span class="task-item__text">Задача 2</span>
+                    </label>
+
+                    <div class="task-item__controls">
+                        <button type="button" class="task-item__btn task-item__btn_edit" aria-label="Редактировать"></button>
+                        <button type="button" class="task-item__btn task-item__btn_remove" aria-label="Удалить"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="workspace__col workspace__col_right task-card" hidden>
+            <h3 class="task-card__title">Карточка задачи</h3>
+            <form class="task-card__form">
+                <input type="text" name="title" class="task-card__input" placeholder="Название задачи" required>
+                <textarea name="description" class="task-card__textarea" placeholder="Описание"></textarea>
+
+                <label class="task-card__priority priority-checkbox">
+                    <input type="checkbox" name="isHighPriority" class="priority-checkbox__input">
+                    <span class="priority-checkbox__text">Высокий приоритет</span>
+                    <span class="priority-checkbox__icon"></span>
+                </label>
+
+                <div class="task-card__actions">
+                    <button type="submit" class="button button_primary">Сохранить</button>
+                    <button type="button" class="button button_secondary">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
