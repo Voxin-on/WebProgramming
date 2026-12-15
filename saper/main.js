@@ -17,6 +17,10 @@
 
     mapDiv.style.setProperty('--width', width);
 
+    function dispatchGameEvent(name, detail) {
+        document.dispatchEvent(new CustomEvent(name, { detail: detail }));
+    }
+
     let cells = [];
     let mineMap = [];
     let numberMap = [];
@@ -148,20 +152,12 @@
     }
 
     function gameOver() {
-        gameStopped = true;
-        revealMines();
-        if (resultDiv) {
-            resultDiv.textContent = 'Вы проиграли!';
-        }
+        dispatchGameEvent('mine.end', { result: 'lose' });
     }
 
     function checkWin() {
         if (openedCount === width * height - mineCount) {
-            gameStopped = true;
-            revealMines();
-            if (resultDiv) {
-                resultDiv.textContent = 'Вы победили!';
-            }
+            dispatchGameEvent('mine.end', { result: 'win' });
         }
     }
 
@@ -208,11 +204,6 @@
             return;
         }
 
-        if (!gameStarted) {
-            generateMines(x, y);
-            gameStarted = true;
-        }
-
         if (mineMap[y][x]) {
             cell.classList.add('map__cell--open', 'map__cell--mined');
             setIcon(cell, 'images/bomb.svg', 'мина');
@@ -253,18 +244,68 @@
         updateResult();
     }
 
+    function handleMove(x, y, action) {
+        if (gameStopped) {
+            return;
+        }
+
+        cursorX = x;
+        cursorY = y;
+        updateCursor();
+        dispatchGameEvent('mine.step', { x: x, y: y, action: action });
+    }
+
+    document.addEventListener('mine.start', function (e) {
+        if (gameStarted || gameStopped) {
+            return;
+        }
+
+        gameStarted = true;
+        generateMines(e.detail.x, e.detail.y);
+    });
+
+    document.addEventListener('mine.step', function (e) {
+        if (gameStopped) {
+            return;
+        }
+
+        let x = e.detail.x;
+        let y = e.detail.y;
+        let action = e.detail.action;
+
+        if (action === 'flag') {
+            toggleFlag(x, y);
+            return;
+        }
+
+        if (!gameStarted) {
+            dispatchGameEvent('mine.start', { x: x, y: y });
+        }
+
+        openCell(x, y);
+    });
+
+    document.addEventListener('mine.end', function (e) {
+        if (gameStopped) {
+            return;
+        }
+
+        gameStopped = true;
+        revealMines();
+        if (resultDiv) {
+            resultDiv.textContent = e.detail.result === 'win' ? 'Вы победили!' : 'Вы проиграли!';
+        }
+    });
+
+    document.addEventListener('mine.reset', resetGame);
+
     mapDiv.addEventListener('click', function (e) {
         let cell = e.target.closest('.map__cell');
         if (!cell) {
             return;
         }
 
-        let x = Number(cell.dataset.x);
-        let y = Number(cell.dataset.y);
-        cursorX = x;
-        cursorY = y;
-        updateCursor();
-        openCell(x, y);
+        handleMove(Number(cell.dataset.x), Number(cell.dataset.y), 'open');
     });
 
     mapDiv.addEventListener('contextmenu', function (e) {
@@ -274,16 +315,13 @@
         }
 
         e.preventDefault();
-        let x = Number(cell.dataset.x);
-        let y = Number(cell.dataset.y);
-        cursorX = x;
-        cursorY = y;
-        updateCursor();
-        toggleFlag(x, y);
+        handleMove(Number(cell.dataset.x), Number(cell.dataset.y), 'flag');
     });
 
     if (restartButton) {
-        restartButton.addEventListener('click', resetGame);
+        restartButton.addEventListener('click', function () {
+            dispatchGameEvent('mine.reset', {});
+        });
     }
 
     document.addEventListener('keydown', function (e) {
@@ -311,9 +349,9 @@
         if (e.code === 'Space' || e.key === ' ' || e.key === 'Enter') {
             e.preventDefault();
             if (e.ctrlKey) {
-                toggleFlag(cursorX, cursorY);
+                handleMove(cursorX, cursorY, 'flag');
             } else {
-                openCell(cursorX, cursorY);
+                handleMove(cursorX, cursorY, 'open');
             }
         }
     });
